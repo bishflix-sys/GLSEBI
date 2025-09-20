@@ -1,0 +1,7 @@
+
+[
+  { "id": "PAR001", "owner": "Famille Ndiaye", "area": 1200, "address": "15, Cité Keur Gorgui", "lastUpdated": "2023-08-15" },
+  { "id": "PAR002", "owner": "SCI Jamm Invest", "area": 3500, "address": "Zone Industrielle", "lastUpdated": "2023-09-01" },
+  { "id": "PAR003", "owner": "Commune de Sebikotane", "area": 15000, "address": "Place de l'indépendance", "lastUpdated": "2022-05-20" },
+  { "id": "PAR004", "owner": "Moussa Fall", "area": 850, "address": "22, Sicap Baobab", "lastUpdated": "2023-10-10" }
+]

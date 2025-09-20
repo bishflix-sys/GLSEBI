@@ -1,0 +1,9 @@
+
+[
+  { "id": "EMP001", "name": "Abdoulaye Faye", "position": "Maire", "department": "Administration", "contractType": "CDI", "email": "abdoulaye.faye@glsebi.fr", "avatarUrl": "https://i.pravatar.cc/150?u=EMP001" },
+  { "id": "EMP002", "name": "Aïssatou Diop", "position": "Secrétaire Générale", "department": "Secrétariat", "contractType": "CDI", "email": "aissatou.diop@glsebi.fr", "avatarUrl": "https://i.pravatar.cc/150?u=EMP002" },
+  { "id": "EMP003", "name": "Mamadou Sow", "position": "Directeur Financier", "department": "Affaires Financières", "contractType": "CDI", "email": "mamadou.sow@glsebi.fr", "avatarUrl": "https://i.pravatar.cc/150?u=EMP003" },
+  { "id": "EMP004", "name": "Fatima Ndiaye", "position": "Ingénieur en Chef", "department": "Services Techniques", "contractType": "CDI", "email": "fatima.ndiaye@glsebi.fr", "avatarUrl": "https://i.pravatar.cc/150?u=EMP004" },
+  { "id": "EMP005", "name": "Ousmane Ba", "position": "Urbaniste", "department": "Planification", "contractType": "CDD", "email": "ousmane.ba@glsebi.fr", "avatarUrl": "https://i.pravatar.cc/150?u=EMP005" },
+  { "id": "EMP006", "name": "Mariama Gueye", "position": "Officier d'État-Civil", "department": "État-Civil", "contractType": "CDI", "email": "mariama.gueye@glsebi.fr", "avatarUrl": "https://i.pravatar.cc/150?u=EMP006" }
+]

@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -13,11 +13,18 @@ import { fr } from 'date-fns/locale';
 
 export default function AppointmentsPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
-  
-  const filteredAppointments = appointments.filter(apt => 
-    date && format(apt.date, 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
-  );
+  const [filteredAppointments, setFilteredAppointments] = useState<Appointment[]>([]);
 
+  useEffect(() => {
+    const getFilteredAppointments = () => {
+        if (!date) return [];
+        return appointments.filter(apt => 
+            format(new Date(apt.date), 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
+        );
+    };
+    setFilteredAppointments(getFilteredAppointments());
+  }, [date]);
+  
   return (
     <div className="space-y-6">
         <div className="flex items-center justify-between">

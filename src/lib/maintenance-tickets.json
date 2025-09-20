@@ -1,0 +1,7 @@
+
+[
+  { "id": "TKT001", "service": "Voirie", "description": "Nid-de-poule dangereux sur la route principale", "status": "Ouvert", "priority": "Haute", "assignedTo": "Services Techniques", "dateOpened": "2023-10-26" },
+  { "id": "TKT002", "service": "Espaces Verts", "description": "Élagage arbre menaçant près de l'école", "status": "En cours", "priority": "Moyenne", "assignedTo": "Services Techniques", "dateOpened": "2023-10-25" },
+  { "id": "TKT003", "service": "Éclairage Public", "description": "Lampadaire en panne quartier Darou Salam", "status": "Résolu", "priority": "Basse", "assignedTo": "Services Techniques", "dateOpened": "2023-10-24" },
+  { "id": "TKT004", "service": "Bâtiments", "description": "Fuite d'eau au niveau de la Mairie", "status": "Fermé", "priority": "Haute", "assignedTo": "Services Techniques", "dateOpened": "2023-10-20" }
+]

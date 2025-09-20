@@ -1,0 +1,7 @@
+
+[
+    { "id": "APT001", "citizenName": "Khadim Dieng", "service": "État-Civil", "date": "2024-08-20T10:00:00.000Z", "status": "Confirmé" },
+    { "id": "APT002", "citizenName": "Aminata Sow", "service": "Urbanisme", "date": "2024-08-21T14:30:00.000Z", "status": "Confirmé" },
+    { "id": "APT003", "citizenName": "Cheikh Bamba", "service": "Demande de bourse", "date": "2024-08-21T11:00:00.000Z", "status": "En attente" },
+    { "id": "APT004", "citizenName": "Pape Diouf", "service": "Paiement des taxes", "date": "2024-08-23T09:00:00.000Z", "status": "Annulé" }
+]
