@@ -33,3 +33,11 @@ export type Appointment = {
   date: Date;
   status: 'Confirmé' | 'En attente' | 'Annulé';
 };
+
+export type Deliberation = {
+  id: string;
+  title: string;
+  date: string;
+  summary: string;
+  content: string;
+};

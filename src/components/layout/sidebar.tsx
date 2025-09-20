@@ -16,6 +16,7 @@ import {
   Receipt,
   FilePlus2,
   Settings,
+  BookText,
 } from 'lucide-react';
 import {
   SidebarContent,
@@ -39,6 +40,7 @@ const navItems = [
   { href: '/documents', icon: Folder, label: 'Gestion documentaire' },
   { href: '/receipts', icon: Receipt, label: 'Quittances' },
   { href: '/forms', icon: FilePlus2, label: 'Formulaires' },
+  { href: '/deliberations', icon: BookText, label: 'Délibérations' },
 ];
 
 export default function AppSidebar() {
@@ -64,7 +66,7 @@ export default function AppSidebar() {
               <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton
                   asChild
-                  isActive={pathname === item.href}
+                  isActive={pathname.startsWith(item.href)}
                   tooltip={{ children: item.label }}
                 >
                   <Link href={item.href}>
