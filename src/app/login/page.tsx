@@ -25,7 +25,7 @@ export default function LoginPage() {
           <div className="mx-auto bg-primary text-primary-foreground p-3 rounded-full w-fit mb-4">
             <Building2 className="h-8 w-8" />
           </div>
-          <CardTitle className="text-3xl font-headline">CityDesk</CardTitle>
+          <CardTitle className="text-3xl font-headline">GLSEBI</CardTitle>
           <CardDescription>Connectez-vous à votre espace municipal</CardDescription>
         </CardHeader>
         <CardContent>
@@ -50,7 +50,7 @@ export default function LoginPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="maire@citydesk.fr" required />
+              <Input id="email" type="email" placeholder="maire@glsebi.fr" required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Mot de passe</Label>

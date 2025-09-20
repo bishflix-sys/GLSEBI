@@ -1,12 +1,12 @@
 import type { Employee, MaintenanceTicket, LandParcel, Appointment } from './types';
 
 export const employees: Employee[] = [
-  { id: 'EMP001', name: 'Jean Dupont', position: 'Maire', department: 'Administration', contractType: 'CDI', email: 'jean.dupont@citydesk.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP001` },
-  { id: 'EMP002', name: 'Marie Curie', position: 'Secrétaire Générale', department: 'Secrétariat', contractType: 'CDI', email: 'marie.curie@citydesk.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP002` },
-  { id: 'EMP003', name: 'Pierre Martin', position: 'Directeur Financier', department: 'Affaires Financières', contractType: 'CDI', email: 'pierre.martin@citydesk.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP003` },
-  { id: 'EMP004', name: 'Sophie Bernard', position: 'Ingénieur en Chef', department: 'Services Techniques', contractType: 'CDI', email: 'sophie.bernard@citydesk.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP004` },
-  { id: 'EMP005', name: 'Lucas Petit', position: 'Urbaniste', department: 'Planification', contractType: 'CDD', email: 'lucas.petit@citydesk.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP005` },
-  { id: 'EMP006', name: 'Camille Dubois', position: 'Officier d\'État-Civil', department: 'État-Civil', contractType: 'CDI', email: 'camille.dubois@citydesk.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP006` },
+  { id: 'EMP001', name: 'Jean Dupont', position: 'Maire', department: 'Administration', contractType: 'CDI', email: 'jean.dupont@glsebi.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP001` },
+  { id: 'EMP002', name: 'Marie Curie', position: 'Secrétaire Générale', department: 'Secrétariat', contractType: 'CDI', email: 'marie.curie@glsebi.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP002` },
+  { id: 'EMP003', name: 'Pierre Martin', position: 'Directeur Financier', department: 'Affaires Financières', contractType: 'CDI', email: 'pierre.martin@glsebi.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP003` },
+  { id: 'EMP004', name: 'Sophie Bernard', position: 'Ingénieur en Chef', department: 'Services Techniques', contractType: 'CDI', email: 'sophie.bernard@glsebi.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP004` },
+  { id: 'EMP005', name: 'Lucas Petit', position: 'Urbaniste', department: 'Planification', contractType: 'CDD', email: 'lucas.petit@glsebi.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP005` },
+  { id: 'EMP006', name: 'Camille Dubois', position: 'Officier d\'État-Civil', department: 'État-Civil', contractType: 'CDI', email: 'camille.dubois@glsebi.fr', avatarUrl: `https://i.pravatar.cc/150?u=EMP006` },
 ];
 
 export const maintenanceTickets: MaintenanceTicket[] = [

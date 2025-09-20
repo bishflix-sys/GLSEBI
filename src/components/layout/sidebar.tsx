@@ -50,7 +50,7 @@ export default function AppSidebar() {
         <SidebarHeader className="p-4">
           <div className="flex items-center gap-2">
             <Building2 className="h-8 w-8 text-sidebar-primary-foreground" />
-            <span className="text-xl font-semibold text-sidebar-foreground font-headline">CityDesk</span>
+            <span className="text-xl font-semibold text-sidebar-foreground font-headline">GLSEBI</span>
           </div>
         </SidebarHeader>
         <SidebarContent>

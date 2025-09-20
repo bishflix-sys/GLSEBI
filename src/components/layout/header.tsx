@@ -22,7 +22,7 @@ export default function AppHeader() {
             <SidebarTrigger />
          </div>
          <Building2 className="h-6 w-6 text-primary" />
-         <h1 className="text-lg font-semibold font-headline">CityDesk</h1>
+         <h1 className="text-lg font-semibold font-headline">GLSEBI</h1>
       </div>
 
       <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">

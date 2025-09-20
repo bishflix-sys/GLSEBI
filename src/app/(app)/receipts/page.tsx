@@ -47,7 +47,7 @@ export default function ReceiptsPage() {
                 <div className="border rounded-lg p-6 space-y-6 bg-secondary/30 min-h-[300px]">
                     <div className="text-center">
                         <h2 className="text-xl font-bold font-headline">Quittance de Paiement</h2>
-                        <p className="text-sm text-muted-foreground">Ville de CityDesk</p>
+                        <p className="text-sm text-muted-foreground">Ville de GLSEBI</p>
                     </div>
                     <div className="text-sm space-y-2">
                         <p><strong>Reçu de :</strong> Jean Dupont</p>
@@ -56,7 +56,7 @@ export default function ReceiptsPage() {
                         <p><strong>Date :</strong> {new Date().toLocaleDateString('fr-FR')}</p>
                     </div>
                     <div className="pt-4 text-xs text-center text-muted-foreground">
-                        <p>Fait à CityDesk, le {new Date().toLocaleDateString('fr-FR')}</p>
+                        <p>Fait à GLSEBI, le {new Date().toLocaleDateString('fr-FR')}</p>
                         <p>Le Régisseur Municipal</p>
                     </div>
                 </div>
