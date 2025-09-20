@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { employees } from '@/lib/data';
+import Link from 'next/link';
 
 export default function EmployeesPage() {
   return (
@@ -22,9 +23,11 @@ export default function EmployeesPage() {
                 <h1 className="text-3xl font-bold font-headline">Liste des Employés</h1>
                 <p className="text-muted-foreground">Gérez les employés de la municipalité.</p>
             </div>
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                <PlusCircle className="mr-2 h-4 w-4" />
-                Ajouter un employé
+            <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                <Link href="/employees/new">
+                    <PlusCircle className="mr-2 h-4 w-4" />
+                    Ajouter un employé
+                </Link>
             </Button>
         </div>
       <Card>

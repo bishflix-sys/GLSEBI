@@ -1,6 +1,22 @@
+'use client';
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { FileText, Download } from "lucide-react";
+import { FileText, Download, Loader2, Wand2 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { generateDocument } from './actions';
+import { useFormState, useFormStatus } from 'react-dom';
 
 const templates = [
   { id: 'TPL001', name: 'Lettre d\'arrivée', description: 'Génère une lettre standard pour un nouvel arrivant.' },
@@ -10,7 +26,40 @@ const templates = [
   { id: 'TPL005', name: 'Permis de construire', description: 'Modèle officiel de permis de construire.' },
 ];
 
+type Template = typeof templates[0];
+
+function GenerateButton() {
+    const { pending } = useFormStatus();
+    return (
+        <Button type="submit" disabled={pending}>
+            {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
+            Générer le document
+        </Button>
+    )
+}
+
 export default function DocumentGenerationPage() {
+  const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
+  const [generatedContent, setGeneratedContent] = useState<string | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+
+  const initialState = { documentContent: undefined, error: undefined };
+  const [state, dispatch] = useFormState(generateDocument, initialState);
+  
+  const handleOpenDialog = (template: Template) => {
+    setSelectedTemplate(template);
+    setGeneratedContent(null);
+    setIsOpen(true);
+  }
+
+  const handleFormAction = async (formData: FormData) => {
+    dispatch(formData);
+    const result = await generateDocument(initialState, formData);
+    if (result.documentContent) {
+        setGeneratedContent(result.documentContent);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div>
@@ -20,25 +69,67 @@ export default function DocumentGenerationPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {templates.map((template) => (
-          <Card key={template.id}>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-primary" />
-                {template.name}
-              </CardTitle>
-              <CardDescription>{template.description}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button className="w-full">
-                <Download className="mr-2 h-4 w-4" />
-                Générer
-              </Button>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {templates.map((template) => (
+            <Card key={template.id}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <FileText className="h-5 w-5 text-primary" />
+                  {template.name}
+                </CardTitle>
+                <CardDescription>{template.description}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button className="w-full" onClick={() => handleOpenDialog(template)}>
+                  <Download className="mr-2 h-4 w-4" />
+                  Générer
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {selectedTemplate && (
+          <DialogContent className="sm:max-w-[600px]">
+             <form action={handleFormAction}>
+                 <DialogHeader>
+                    <DialogTitle>Générer: {selectedTemplate.name}</DialogTitle>
+                    <DialogDescription>
+                        Fournissez les détails nécessaires et l'IA rédigera le document pour vous.
+                    </DialogDescription>
+                </DialogHeader>
+                
+                <div className="py-4 space-y-4">
+                     <input type="hidden" name="templateName" value={selectedTemplate.name} />
+                    <div>
+                        <Label htmlFor="details">Détails pertinents</Label>
+                        <Textarea id="details" name="details" placeholder="Ex: Nom de l'employé: Jean Dupont, Date d'entrée: 01/12/2023, Poste: Jardinier..." rows={5} required />
+                    </div>
+
+                    {generatedContent && (
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Document Généré</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="prose prose-sm max-w-none border rounded-md p-4 bg-secondary/30 max-h-60 overflow-y-auto">
+                                    <pre className="whitespace-pre-wrap font-body">{generatedContent}</pre>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    )}
+
+                </div>
+
+                <DialogFooter>
+                    <Button type="button" variant="secondary" onClick={() => setIsOpen(false)}>Fermer</Button>
+                    <GenerateButton />
+                </DialogFooter>
+            </form>
+          </DialogContent>
+        )}
+      </Dialog>
     </div>
   );
 }
