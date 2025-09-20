@@ -20,24 +20,26 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-md shadow-lg">
-        <CardHeader className="text-center">
-          <div className="mx-auto bg-primary text-primary-foreground p-3 rounded-full w-fit mb-4">
-            <Image
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_commune_de_s%C3%A9bikotane.jpg/220px-Logo_commune_de_s%C3%A9bikotane.jpg"
-              alt="Logo GLSEBI"
-              width={80}
-              height={80}
-              className="rounded-full"
-            />
+    <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 xl:min-h-screen">
+      <div className="flex items-center justify-center py-12">
+        <div className="mx-auto grid w-[350px] gap-6">
+          <div className="grid gap-2 text-center">
+             <div className="mx-auto bg-primary text-primary-foreground p-3 rounded-full w-fit mb-4">
+                <Image
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_commune_de_s%C3%A9bikotane.jpg/220px-Logo_commune_de_s%C3%A9bikotane.jpg"
+                alt="Logo GLSEBI"
+                width={80}
+                height={80}
+                className="rounded-full"
+                />
+            </div>
+            <h1 className="text-3xl font-bold">GLSEBI</h1>
+            <p className="text-balance text-muted-foreground">
+              Connectez-vous à votre espace municipal
+            </p>
           </div>
-          <CardTitle className="text-3xl font-headline">GLSEBI</CardTitle>
-          <CardDescription>Connectez-vous à votre espace municipal</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleLogin} className="space-y-6">
-            <div className="space-y-2">
+          <form onSubmit={handleLogin} className="grid gap-4">
+            <div className="grid gap-2">
               <Label htmlFor="role">
                 <Briefcase className="inline-block mr-2 h-4 w-4" />
                 Votre poste
@@ -55,20 +57,37 @@ export default function LoginPage() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-2">
+            <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="maire@glsebi.fr" required />
+              <Input
+                id="email"
+                type="email"
+                placeholder="maire@glsebi.fr"
+                required
+              />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Mot de passe</Label>
+            <div className="grid gap-2">
+              <div className="flex items-center">
+                <Label htmlFor="password">Mot de passe</Label>
+              </div>
               <Input id="password" type="password" required />
             </div>
-            <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Button type="submit" className="w-full">
               Se connecter
             </Button>
           </form>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
+      <div className="hidden bg-muted lg:block">
+        <Image
+          src="https://picsum.photos/seed/senegal/1920/1080"
+          alt="Image"
+          width="1920"
+          height="1080"
+          className="h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
+          data-ai-hint="city hall senegal"
+        />
+      </div>
     </div>
   );
 }
