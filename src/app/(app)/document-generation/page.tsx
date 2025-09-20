@@ -19,11 +19,11 @@ import { generateDocument } from './actions';
 import { useFormState, useFormStatus } from 'react-dom';
 
 const templates = [
-  { id: 'TPL001', name: 'Lettre d\'arrivée', description: 'Génère une lettre standard pour un nouvel arrivant.' },
-  { id: 'TPL002', name: 'Lettre de départ', description: 'Génère une lettre de départ pour un employé.' },
-  { id: 'TPL003', name: 'Contrat de travail (CDI)', description: 'Modèle de contrat à durée indéterminée.' },
-  { id: 'TPL004', name: 'Rapport financier mensuel', description: 'Génère le rapport financier du mois.' },
-  { id: 'TPL005', name: 'Permis de construire', description: 'Modèle officiel de permis de construire.' },
+  { id: 'TPL001', name: 'Certificat de résidence', description: 'Génère un certificat de résidence pour un citoyen.' },
+  { id: 'TPL002', name: 'Lettre de recommandation', description: 'Génère une lettre de recommandation standard.' },
+  { id: 'TPL003', name: 'Contrat de travail (CDD)', description: 'Modèle de contrat à durée déterminée.' },
+  { id: 'TPL004', name: 'Rapport d\'activité mensuel', description: 'Génère le rapport d\'activité du mois.' },
+  { id: 'TPL005', name: 'Autorisation de construire', description: 'Modèle officiel d\'autorisation de construire.' },
 ];
 
 type Template = typeof templates[0];
@@ -104,7 +104,7 @@ export default function DocumentGenerationPage() {
                      <input type="hidden" name="templateName" value={selectedTemplate.name} />
                     <div>
                         <Label htmlFor="details">Détails pertinents</Label>
-                        <Textarea id="details" name="details" placeholder="Ex: Nom de l'employé: Jean Dupont, Date d'entrée: 01/12/2023, Poste: Jardinier..." rows={5} required />
+                        <Textarea id="details" name="details" placeholder="Ex: Nom du citoyen: Ousmane Sembène, Adresse: Villa 12, Cité Soleil..." rows={5} required />
                     </div>
 
                     {generatedContent && (

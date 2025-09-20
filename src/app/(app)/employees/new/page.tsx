@@ -35,11 +35,11 @@ export default function NewEmployeePage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                             <Label htmlFor="name">Nom complet</Label>
-                            <Input id="name" name="name" placeholder="Jean Dupont" required />
+                            <Input id="name" name="name" placeholder="Amadou Diallo" required />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="email">Adresse e-mail</Label>
-                            <Input id="email" name="email" type="email" placeholder="jean.dupont@glsebi.fr" required />
+                            <Input id="email" name="email" type="email" placeholder="amadou.diallo@glsebi.fr" required />
                         </div>
                          <div className="space-y-2">
                             <Label htmlFor="position">Poste</Label>
