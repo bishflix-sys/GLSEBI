@@ -9,6 +9,7 @@ import { appointments } from '@/lib/data';
 import type { Appointment } from '@/lib/types';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
+import Link from 'next/link';
 
 
 export default function AppointmentsPage() {
@@ -32,9 +33,11 @@ export default function AppointmentsPage() {
                 <h1 className="text-3xl font-bold font-headline">Planification des Rendez-vous</h1>
                 <p className="text-muted-foreground">Gérez les rendez-vous des citoyens et envoyez des rappels.</p>
             </div>
-             <Button>
-                <PlusCircle className="mr-2 h-4 w-4" />
-                Nouveau Rendez-vous
+             <Button asChild>
+                <Link href="/appointments/new">
+                    <PlusCircle className="mr-2 h-4 w-4" />
+                    Nouveau Rendez-vous
+                </Link>
             </Button>
         </div>
 

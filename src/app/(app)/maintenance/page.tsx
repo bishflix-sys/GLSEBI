@@ -1,5 +1,6 @@
+'use client'
 import { PlusCircle, Filter } from "lucide-react";
-
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -45,9 +46,11 @@ export default function MaintenancePage() {
                         <DropdownMenuCheckboxItem>Fermé</DropdownMenuCheckboxItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
-                <Button>
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Nouveau Ticket
+                <Button asChild>
+                    <Link href="/maintenance/new">
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Nouveau Ticket
+                    </Link>
                 </Button>
             </div>
         </div>

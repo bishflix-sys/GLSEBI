@@ -34,9 +34,11 @@ export default function LandManagementPage() {
             <Upload className="mr-2 h-4 w-4" />
             Importer des données
           </Button>
-          <Button>
-            <PlusCircle className="mr-2 h-4 w-4" />
-            Ajouter une parcelle
+          <Button asChild>
+            <Link href="/land-management/new">
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Ajouter une parcelle
+            </Link>
           </Button>
         </div>
       </div>
