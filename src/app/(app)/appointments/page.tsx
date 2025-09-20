@@ -28,7 +28,7 @@ export default function AppointmentsPage() {
   
   return (
     <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
                 <h1 className="text-3xl font-bold font-headline">Planification des Rendez-vous</h1>
                 <p className="text-muted-foreground">Gérez les rendez-vous des citoyens et envoyez des rappels.</p>
@@ -49,7 +49,7 @@ export default function AppointmentsPage() {
                 mode="single"
                 selected={date}
                 onSelect={setDate}
-                className="rounded-md"
+                className="rounded-md w-full"
                 locale={fr}
               />
             </CardContent>
@@ -69,7 +69,7 @@ export default function AppointmentsPage() {
               {filteredAppointments.length > 0 ? (
                 <ul className="space-y-4">
                   {filteredAppointments.map((apt: Appointment) => (
-                    <li key={apt.id} className="flex items-center justify-between p-3 bg-secondary rounded-lg">
+                    <li key={apt.id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 p-3 bg-secondary rounded-lg">
                       <div>
                         <p className="font-semibold">{apt.citizenName}</p>
                         <p className="text-sm text-muted-foreground">{apt.service}</p>

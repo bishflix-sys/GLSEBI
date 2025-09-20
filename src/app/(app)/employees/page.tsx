@@ -18,7 +18,7 @@ import Link from 'next/link';
 export default function EmployeesPage() {
   return (
     <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
                 <h1 className="text-3xl font-bold font-headline">Liste des Employés</h1>
                 <p className="text-muted-foreground">Gérez les employés de la municipalité.</p>
@@ -38,48 +38,50 @@ export default function EmployeesPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="hidden w-[100px] sm:table-cell">
-                  <span className="sr-only">Avatar</span>
-                </TableHead>
-                <TableHead>Nom</TableHead>
-                <TableHead>Poste</TableHead>
-                <TableHead>Département</TableHead>
-                <TableHead>Type de Contrat</TableHead>
-                <TableHead>
-                  <span className="sr-only">Actions</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {employees.map((employee) => (
-                <TableRow key={employee.id}>
-                  <TableCell className="hidden sm:table-cell">
-                    <Image
-                      alt="Avatar de l'employé"
-                      className="aspect-square rounded-full object-cover"
-                      height="64"
-                      src={employee.avatarUrl}
-                      width="64"
-                    />
-                  </TableCell>
-                  <TableCell className="font-medium">{employee.name}</TableCell>
-                  <TableCell>{employee.position}</TableCell>
-                  <TableCell>{employee.department}</TableCell>
-                  <TableCell>
-                    <Badge variant={employee.contractType === 'CDI' ? 'default' : 'secondary'}>
-                      {employee.contractType}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                      <Button size="sm" variant="outline">Modifier</Button>
-                  </TableCell>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="hidden w-[100px] sm:table-cell">
+                    <span className="sr-only">Avatar</span>
+                  </TableHead>
+                  <TableHead>Nom</TableHead>
+                  <TableHead>Poste</TableHead>
+                  <TableHead className="hidden md:table-cell">Département</TableHead>
+                  <TableHead className="hidden lg:table-cell">Type de Contrat</TableHead>
+                  <TableHead>
+                    <span className="sr-only">Actions</span>
+                  </TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {employees.map((employee) => (
+                  <TableRow key={employee.id}>
+                    <TableCell className="hidden sm:table-cell">
+                      <Image
+                        alt="Avatar de l'employé"
+                        className="aspect-square rounded-full object-cover"
+                        height="64"
+                        src={employee.avatarUrl}
+                        width="64"
+                      />
+                    </TableCell>
+                    <TableCell className="font-medium">{employee.name}</TableCell>
+                    <TableCell>{employee.position}</TableCell>
+                    <TableCell className="hidden md:table-cell">{employee.department}</TableCell>
+                    <TableCell className="hidden lg:table-cell">
+                      <Badge variant={employee.contractType === 'CDI' ? 'default' : 'secondary'}>
+                        {employee.contractType}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                        <Button size="sm" variant="outline">Modifier</Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

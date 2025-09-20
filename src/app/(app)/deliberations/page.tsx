@@ -25,7 +25,7 @@ export default function DeliberationsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold font-headline">Registre des Délibérations</h1>
           <p className="text-muted-foreground">Consultez et gérez les délibérations du conseil municipal.</p>
@@ -56,7 +56,7 @@ export default function DeliberationsPage() {
               <TableRow>
                 <TableHead>Date</TableHead>
                 <TableHead>Titre</TableHead>
-                <TableHead>Résumé</TableHead>
+                <TableHead className="hidden md:table-cell">Résumé</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -66,8 +66,8 @@ export default function DeliberationsPage() {
               {filteredDeliberations.map((deliberation) => (
                 <TableRow key={deliberation.id}>
                   <TableCell>{new Date(deliberation.date).toLocaleDateString('fr-FR')}</TableCell>
-                  <TableCell className="font-medium">{deliberation.title}</TableCell>
-                  <TableCell className="max-w-md truncate">{deliberation.summary}</TableCell>
+                  <TableCell className="font-medium max-w-xs truncate">{deliberation.title}</TableCell>
+                  <TableCell className="hidden md:table-cell max-w-md truncate">{deliberation.summary}</TableCell>
                   <TableCell>
                       <Button size="sm" variant="outline" asChild>
                         <Link href={`/deliberations/${deliberation.id}`}>Consulter</Link>

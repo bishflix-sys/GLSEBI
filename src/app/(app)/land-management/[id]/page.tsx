@@ -41,7 +41,7 @@ export default function ParcelDetailPage() {
             </Link>
         </Button>
         <div>
-            <h1 className="text-3xl font-bold font-headline">
+            <h1 className="text-xl sm:text-3xl font-bold font-headline">
                 Détails de la Parcelle: {parcel.id}
             </h1>
             <p className="text-muted-foreground">
