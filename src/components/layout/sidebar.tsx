@@ -6,7 +6,6 @@ import Image from 'next/image';
 import {
   LayoutDashboard,
   Users,
-  Clock,
   Landmark,
   Map,
   FileText,
@@ -17,6 +16,7 @@ import {
   FilePlus2,
   Settings,
   BookText,
+  UserCheck,
 } from 'lucide-react';
 import {
   SidebarContent,
@@ -31,7 +31,7 @@ import {
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Tableau de bord' },
   { href: '/employees', icon: Users, label: 'Employés' },
-  { href: '/time-tracking', icon: Clock, label: 'Suivi du temps' },
+  { href: '/agent-tracking', icon: UserCheck, label: 'Suivi des Agents' },
   { href: '/tax-calculator', icon: Landmark, label: 'Calcul des impôts' },
   { href: '/land-management', icon: Map, label: 'Gestion foncière' },
   { href: '/document-generation', icon: FileText, label: 'Génération de documents' },
