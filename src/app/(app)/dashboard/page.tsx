@@ -26,7 +26,7 @@ export default function DashboardPage() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">1,250.00 €</div>
+            <div className="text-2xl font-bold">750.000 FCFA</div>
             <p className="text-xs text-muted-foreground">+5.2% par rapport à hier</p>
           </CardContent>
         </Card>

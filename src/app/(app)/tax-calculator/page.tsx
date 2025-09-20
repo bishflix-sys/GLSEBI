@@ -58,7 +58,7 @@ export default function TaxCalculatorPage() {
                 <Textarea
                   id="financialData"
                   name="financialData"
-                  placeholder="Ex: Revenu brut: 50000€, Dépenses déductibles: 5000€..."
+                  placeholder="Ex: Revenu brut: 1.000.000 FCFA, Dépenses déductibles: 150.000 FCFA..."
                   rows={4}
                   aria-describedby="financialData-error"
                 />
@@ -77,7 +77,7 @@ export default function TaxCalculatorPage() {
                 <Input
                   id="discountsCredits"
                   name="discountsCredits"
-                  placeholder="Ex: Crédit d'impôt pour rénovation énergétique: 1200€"
+                  placeholder="Ex: Crédit d'impôt pour rénovation: 200.000 FCFA"
                 />
               </div>
               <SubmitButton />
@@ -97,7 +97,7 @@ export default function TaxCalculatorPage() {
                             <div>
                                 <h3 className="font-semibold">Impôt Calculé</h3>
                                 <p className="text-2xl font-bold text-primary">
-                                {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(state.result.calculatedTax)}
+                                {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'XOF' }).format(state.result.calculatedTax)}
                                 </p>
                             </div>
                            
