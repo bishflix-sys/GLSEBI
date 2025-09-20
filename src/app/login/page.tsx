@@ -26,7 +26,7 @@ export default function LoginPage() {
           <div className="grid gap-2 text-center">
              <div className="mx-auto bg-primary text-primary-foreground p-3 rounded-full w-fit mb-4">
                 <Image
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_commune_de_s%C3%A9bikotane.jpg/220px-Logo_commune_de_s%C3%A9bikotane.jpg"
+                src="/logo.jpg"
                 alt="Logo GLSEBI"
                 width={80}
                 height={80}

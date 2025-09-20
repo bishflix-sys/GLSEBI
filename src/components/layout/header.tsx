@@ -23,7 +23,7 @@ export default function AppHeader() {
             <SidebarTrigger />
          </div>
          <Image
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_commune_de_s%C3%A9bikotane.jpg/220px-Logo_commune_de_s%C3%A9bikotane.jpg"
+            src="/logo.jpg"
             alt="Logo GLSEBI"
             width={32}
             height={32}
