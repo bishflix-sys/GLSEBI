@@ -5,16 +5,22 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
 import { municipalRoles } from "@/lib/data";
 import { useRouter } from "next/navigation";
 
 export default function NewEmployeePage() {
     const router = useRouter();
+    const { toast } = useToast();
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         // Here you would typically handle form submission, e.g., send data to an API
         console.log("Form submitted");
+        toast({
+            title: "Employé ajouté",
+            description: "Le nouvel employé a été enregistré avec succès.",
+        });
         // For now, we'll just navigate back to the employees list
         router.push('/employees');
     }

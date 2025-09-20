@@ -5,15 +5,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 
 export default function NewDeliberationPage() {
     const router = useRouter();
+    const { toast } = useToast();
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         // Here you would typically handle form submission
         console.log("New deliberation submitted");
+        toast({
+            title: "Délibération enregistrée",
+            description: "La nouvelle délibération a été ajoutée avec succès.",
+        });
         router.push('/deliberations');
     }
 

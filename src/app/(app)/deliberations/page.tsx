@@ -69,7 +69,9 @@ export default function DeliberationsPage() {
                   <TableCell className="font-medium">{deliberation.title}</TableCell>
                   <TableCell className="max-w-md truncate">{deliberation.summary}</TableCell>
                   <TableCell>
-                      <Button size="sm" variant="outline">Consulter</Button>
+                      <Button size="sm" variant="outline" asChild>
+                        <Link href={`/deliberations/${deliberation.id}`}>Consulter</Link>
+                      </Button>
                   </TableCell>
                 </TableRow>
               ))}
