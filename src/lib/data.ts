@@ -10,10 +10,13 @@ export const maintenanceTickets: MaintenanceTicket[] = maintenanceTicketsData;
 export const landParcels: LandParcel[] = landParcelsData;
 export const deliberations: Deliberation[] = deliberationsData;
 
+// Note: In a real app, you'd fetch this from an API and it wouldn't be just a simple date object.
+// For the dashboard filtering demo, we keep it simple.
 export const appointments: Appointment[] = appointmentsData.map(apt => ({
     ...apt,
-    date: new Date(apt.date),
+    date: apt.date,
 }));
+
 
 export const municipalRoles = [
   "Maire",

@@ -1,33 +1,76 @@
+'use client';
+
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Landmark, Wrench, Users, Calendar, Clock, BookText } from "lucide-react";
+import { Landmark, Wrench, Users, Calendar } from "lucide-react";
 import { maintenanceTickets } from "@/lib/data";
 import { appointments } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { Appointment, MaintenanceTicket } from '@/lib/types';
+
+type Period = 'day' | 'month' | 'year';
+
+const statsData = {
+  day: {
+    revenue: 750000,
+    revenueComparison: "+5.2% par rapport à hier",
+    appointments: 12,
+    appointmentsLabel: "Confirmés pour la journée",
+  },
+  month: {
+    revenue: 22500000,
+    revenueComparison: "+8.1% par rapport au mois dernier",
+    appointments: 360,
+    appointmentsLabel: "Planifiés ce mois-ci",
+  },
+  year: {
+    revenue: 270000000,
+    revenueComparison: "+12.5% par rapport à l'année dernière",
+    appointments: 4320,
+    appointmentsLabel: "Planifiés cette année",
+  },
+};
 
 export default function DashboardPage() {
-    const openMaintenanceTickets = maintenanceTickets.filter(
+    const [period, setPeriod] = useState<Period>('day');
+
+    const openMaintenanceTickets: MaintenanceTicket[] = maintenanceTickets.filter(
         ticket => ticket.status === 'Ouvert' || ticket.status === 'En cours'
     ).slice(0, 5);
 
-    const upcomingAppointments = appointments
-        .filter(apt => apt.date >= new Date())
-        .sort((a, b) => a.date.getTime() - b.date.getTime())
+    const upcomingAppointments: Appointment[] = appointments
+        .filter(apt => new Date(apt.date) >= new Date())
+        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
         .slice(0, 4);
+    
+    const currentStats = statsData[period];
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold font-headline">Tableau de bord</h1>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <h1 className="text-3xl font-bold font-headline">Tableau de bord</h1>
+            <Tabs value={period} onValueChange={(value) => setPeriod(value as Period)} className="w-full sm:w-auto">
+              <TabsList className="grid w-full grid-cols-3 sm:w-auto">
+                <TabsTrigger value="day">Jour</TabsTrigger>
+                <TabsTrigger value="month">Mois</TabsTrigger>
+                <TabsTrigger value="year">Année</TabsTrigger>
+              </TabsList>
+            </Tabs>
+        </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Revenus Quotidiens</CardTitle>
+            <CardTitle className="text-sm font-medium">
+                {period === 'day' ? 'Revenus Quotidiens' : period === 'month' ? 'Revenus Mensuels' : 'Revenus Annuels'}
+            </CardTitle>
             <Landmark className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">750.000 FCFA</div>
-            <p className="text-xs text-muted-foreground">+5.2% par rapport à hier</p>
+            <div className="text-2xl font-bold">{currentStats.revenue.toLocaleString('fr-FR')} FCFA</div>
+            <p className="text-xs text-muted-foreground">{currentStats.revenueComparison}</p>
           </CardContent>
         </Card>
         <Card>
@@ -52,12 +95,14 @@ export default function DashboardPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Rendez-vous Aujourd'hui</CardTitle>
+            <CardTitle className="text-sm font-medium">
+                {period === 'day' ? 'Rendez-vous Aujourd\'hui' : period === 'month' ? 'Rendez-vous du Mois' : 'Rendez-vous de l\'Année'}
+            </CardTitle>
             <Calendar className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">12</div>
-            <p className="text-xs text-muted-foreground">Confirmés pour la journée</p>
+            <div className="text-2xl font-bold">{currentStats.appointments}</div>
+            <p className="text-xs text-muted-foreground">{currentStats.appointmentsLabel}</p>
           </CardContent>
         </Card>
       </div>
@@ -99,8 +144,8 @@ export default function DashboardPage() {
                         {upcomingAppointments.map(apt => (
                              <li key={apt.id} className="flex items-start gap-4 text-sm">
                                 <div className="text-center font-medium">
-                                    <p className="text-lg">{apt.date.getDate()}</p>
-                                    <p className="text-xs text-muted-foreground">{apt.date.toLocaleString('fr-FR', { month: 'short' })}</p>
+                                    <p className="text-lg">{new Date(apt.date).getDate()}</p>
+                                    <p className="text-xs text-muted-foreground">{new Date(apt.date).toLocaleString('fr-FR', { month: 'short' })}</p>
                                 </div>
                                 <div>
                                     <p className="font-medium">{apt.citizenName}</p>

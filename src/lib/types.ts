@@ -30,7 +30,7 @@ export type Appointment = {
   id: string;
   citizenName: string;
   service: string;
-  date: Date;
+  date: string; // Changed to string to match JSON data
   status: 'Confirmé' | 'En attente' | 'Annulé';
 };
 
