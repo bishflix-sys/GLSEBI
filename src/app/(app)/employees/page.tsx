@@ -1,0 +1,84 @@
+import Image from 'next/image';
+import { PlusCircle } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { employees } from '@/lib/data';
+
+export default function EmployeesPage() {
+  return (
+    <div className="space-y-6">
+        <div className="flex items-center justify-between">
+            <div>
+                <h1 className="text-3xl font-bold font-headline">Liste des Employés</h1>
+                <p className="text-muted-foreground">Gérez les employés de la municipalité.</p>
+            </div>
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Ajouter un employé
+            </Button>
+        </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Employés</CardTitle>
+          <CardDescription>
+            Liste de tous les employés municipaux, avec leur type de contrat.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="hidden w-[100px] sm:table-cell">
+                  <span className="sr-only">Avatar</span>
+                </TableHead>
+                <TableHead>Nom</TableHead>
+                <TableHead>Poste</TableHead>
+                <TableHead>Département</TableHead>
+                <TableHead>Type de Contrat</TableHead>
+                <TableHead>
+                  <span className="sr-only">Actions</span>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {employees.map((employee) => (
+                <TableRow key={employee.id}>
+                  <TableCell className="hidden sm:table-cell">
+                    <Image
+                      alt="Avatar de l'employé"
+                      className="aspect-square rounded-full object-cover"
+                      height="64"
+                      src={employee.avatarUrl}
+                      width="64"
+                    />
+                  </TableCell>
+                  <TableCell className="font-medium">{employee.name}</TableCell>
+                  <TableCell>{employee.position}</TableCell>
+                  <TableCell>{employee.department}</TableCell>
+                  <TableCell>
+                    <Badge variant={employee.contractType === 'CDI' ? 'default' : 'secondary'}>
+                      {employee.contractType}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                      <Button size="sm" variant="outline">Modifier</Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
