@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileText, Download, Loader2, Wand2 } from "lucide-react";
@@ -10,10 +10,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { generateDocument } from './actions';
 import { useFormState, useFormStatus } from 'react-dom';
@@ -40,24 +38,28 @@ function GenerateButton() {
 
 export default function DocumentGenerationPage() {
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
-  const [generatedContent, setGeneratedContent] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const initialState = { documentContent: undefined, error: undefined };
   const [state, dispatch] = useFormState(generateDocument, initialState);
   
   const handleOpenDialog = (template: Template) => {
     setSelectedTemplate(template);
-    setGeneratedContent(null);
+    // Reset form state when opening a new dialog
+    dispatch({ type: 'reset' });
+    formRef.current?.reset();
     setIsOpen(true);
   }
 
-  const handleFormAction = async (formData: FormData) => {
-    dispatch(formData);
-    const result = await generateDocument(initialState, formData);
-    if (result.documentContent) {
-        setGeneratedContent(result.documentContent);
+  useEffect(() => {
+    if (state?.documentContent) {
+        // The content is now part of the state, no need for separate state management
     }
+  }, [state]);
+
+  const handleFormAction = (formData: FormData) => {
+    dispatch(formData);
   }
 
   return (
@@ -92,7 +94,7 @@ export default function DocumentGenerationPage() {
 
         {selectedTemplate && (
           <DialogContent className="sm:max-w-[600px]">
-             <form action={handleFormAction}>
+             <form action={handleFormAction} ref={formRef}>
                  <DialogHeader>
                     <DialogTitle>Générer: {selectedTemplate.name}</DialogTitle>
                     <DialogDescription>
@@ -107,17 +109,20 @@ export default function DocumentGenerationPage() {
                         <Textarea id="details" name="details" placeholder="Ex: Nom du citoyen: Ousmane Sembène, Adresse: Villa 12, Cité Soleil..." rows={5} required />
                     </div>
 
-                    {generatedContent && (
+                    {state.documentContent && (
                         <Card>
                             <CardHeader>
                                 <CardTitle>Document Généré</CardTitle>
                             </CardHeader>
                             <CardContent>
                                 <div className="prose prose-sm max-w-none border rounded-md p-4 bg-secondary/30 max-h-60 overflow-y-auto">
-                                    <pre className="whitespace-pre-wrap font-body">{generatedContent}</pre>
+                                    <pre className="whitespace-pre-wrap font-body">{state.documentContent}</pre>
                                 </div>
                             </CardContent>
                         </Card>
+                    )}
+                     {state.error && (
+                        <p className="text-sm text-destructive">{state.error}</p>
                     )}
 
                 </div>

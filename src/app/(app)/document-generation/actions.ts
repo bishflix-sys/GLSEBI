@@ -13,23 +13,29 @@ type State = {
   error?: string;
 }
 
-export async function generateDocument(prevState: State, formData: FormData): Promise<State> {
-  const validatedFields = generateDocumentSchema.safeParse({
-    templateName: formData.get('templateName'),
-    details: formData.get('details'),
-  });
+// Overload for reset action
+export async function generateDocument(prevState: State, formData: FormData | { type: 'reset' }): Promise<State> {
+  if (formData instanceof FormData) {
+      const validatedFields = generateDocumentSchema.safeParse({
+        templateName: formData.get('templateName'),
+        details: formData.get('details'),
+      });
 
-  if (!validatedFields.success) {
-    return {
-      error: 'La validation a échoué.',
-    };
-  }
+      if (!validatedFields.success) {
+        return {
+          error: 'La validation a échoué.',
+        };
+      }
 
-  try {
-    const result = await generateDocumentFlow(validatedFields.data as GenerateDocumentInput);
-    return { documentContent: result.documentContent };
-  } catch (e) {
-    console.error(e);
-    return { error: 'Une erreur est survenue lors de la génération du document.' };
+      try {
+        const result = await generateDocumentFlow(validatedFields.data as GenerateDocumentInput);
+        return { documentContent: result.documentContent };
+      } catch (e) {
+        console.error(e);
+        return { error: 'Une erreur est survenue lors de la génération du document.' };
+      }
+  } else if (formData.type === 'reset') {
+      return { documentContent: undefined, error: undefined };
   }
+  return prevState;
 }
