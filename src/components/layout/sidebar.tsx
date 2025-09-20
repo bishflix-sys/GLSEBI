@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   LayoutDashboard,
   Users,
@@ -14,11 +15,9 @@ import {
   Folder,
   Receipt,
   FilePlus2,
-  Building2,
   Settings,
 } from 'lucide-react';
 import {
-  Sidebar,
   SidebarContent,
   SidebarHeader,
   SidebarFooter,
@@ -49,7 +48,13 @@ export default function AppSidebar() {
       <div className='flex flex-col h-full'>
         <SidebarHeader className="p-4">
           <div className="flex items-center gap-2">
-            <Building2 className="h-8 w-8 text-sidebar-primary-foreground" />
+            <Image
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_commune_de_s%C3%A9bikotane.jpg/220px-Logo_commune_de_s%C3%A9bikotane.jpg"
+              alt="Logo GLSEBI"
+              width={40}
+              height={40}
+              className="rounded-full"
+            />
             <span className="text-xl font-semibold text-sidebar-foreground font-headline">GLSEBI</span>
           </div>
         </SidebarHeader>

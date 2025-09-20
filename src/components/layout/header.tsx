@@ -1,6 +1,7 @@
 'use client';
 
-import { Building2, Search, UserCircle } from 'lucide-react';
+import { Search, UserCircle } from 'lucide-react';
+import Image from 'next/image';
 
 import {
   DropdownMenu,
@@ -21,7 +22,13 @@ export default function AppHeader() {
          <div className="md:hidden">
             <SidebarTrigger />
          </div>
-         <Building2 className="h-6 w-6 text-primary" />
+         <Image
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_commune_de_s%C3%A9bikotane.jpg/220px-Logo_commune_de_s%C3%A9bikotane.jpg"
+            alt="Logo GLSEBI"
+            width={32}
+            height={32}
+            className="rounded-full"
+          />
          <h1 className="text-lg font-semibold font-headline">GLSEBI</h1>
       </div>
 

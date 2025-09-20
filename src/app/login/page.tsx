@@ -1,7 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { Briefcase, Building2 } from 'lucide-react';
+import { Briefcase } from 'lucide-react';
+import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -23,7 +24,13 @@ export default function LoginPage() {
       <Card className="w-full max-w-md shadow-lg">
         <CardHeader className="text-center">
           <div className="mx-auto bg-primary text-primary-foreground p-3 rounded-full w-fit mb-4">
-            <Building2 className="h-8 w-8" />
+            <Image
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_commune_de_s%C3%A9bikotane.jpg/220px-Logo_commune_de_s%C3%A9bikotane.jpg"
+              alt="Logo GLSEBI"
+              width={80}
+              height={80}
+              className="rounded-full"
+            />
           </div>
           <CardTitle className="text-3xl font-headline">GLSEBI</CardTitle>
           <CardDescription>Connectez-vous à votre espace municipal</CardDescription>
